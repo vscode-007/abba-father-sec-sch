@@ -1,0 +1,54 @@
+<div class="page-head">
+  <div><h2>Classes, Subjects &amp; Teacher Assignments</h2><p>Manage the curriculum each class offers and who teaches it.</p></div>
+</div>
+
+<div class="grid grid-2">
+  <% classes.forEach((c) => { %>
+    <div class="card">
+      <div style="display:flex;gap:.6rem;align-items:center">
+        <h3 style="margin:0"><%= c.name %></h3>
+        <span class="badge badge--gold"><%= c.students %> students</span>
+      </div>
+      <p class="tiny muted"><%= c.level %> &middot; <%= c.section %> &middot; Form master: <%= c.form_master || '—' %></p>
+      <table class="data" style="font-size:.85rem">
+        <tbody>
+          <% c.subjects.forEach((s) => { %>
+            <tr>
+              <td><%= s.name %> <small class="muted">(<%= s.code %>)</small></td>
+              <td style="width:60px;text-align:right">
+                <form method="post" action="/manage/classes/<%= c.id %>/subjects/<%= s.id %>/remove">
+                  <button class="btn btn--sm btn--ghost">Remove</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+      <form method="post" action="/manage/classes/<%= c.id %>/subjects" class="btn-row" style="margin-top:.7rem">
+        <select name="subject_id" style="width:auto;flex:1">
+          <% subjects.filter((s) => !c.subjects.some((x) => x.id === s.id)).forEach((s) => { %><option value="<%= s.id %>"><%= s.name %></option><% }); %>
+        </select>
+        <button class="btn btn--sm btn--ghost">Add subject</button>
+      </form>
+    </div>
+  <% }); %>
+</div>
+
+<div class="card card--pad" style="margin-top:1.5rem">
+  <h3>Assign a Teacher to a Class &amp; Subject</h3>
+  <form method="post" action="/manage/assignments" class="grid grid-4" style="margin-top:.8rem">
+    <div class="field" style="margin:0">
+      <label>Teacher</label>
+      <select name="teacher_id"><% teachers.forEach((t) => { %><option value="<%= t.id %>"><%= t.name %></option><% }); %></select>
+    </div>
+    <div class="field" style="margin:0">
+      <label>Class</label>
+      <select name="class_id"><% classes.forEach((c) => { %><option value="<%= c.id %>"><%= c.name %></option><% }); %></select>
+    </div>
+    <div class="field" style="margin:0">
+      <label>Subject</label>
+      <select name="subject_id"><% subjects.forEach((s) => { %><option value="<%= s.id %>"><%= s.name %></option><% }); %></select>
+    </div>
+    <div class="field" style="margin:0;display:flex;align-items:flex-end"><button class="btn btn--sm">Assign</button></div>
+  </form>
+</div>
