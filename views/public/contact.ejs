@@ -1,12 +1,11 @@
 <%- include('../partials/public-header', { activeNav }) %>
 
-<section class="hero" style="padding:0">
-  <div class="hero__inner" style="grid-template-columns:1fr;padding:3rem 1.25rem">
-    <div>
-      <div class="hero__eyebrow">Contact</div>
-      <h1>Talk to the school office</h1>
-      <p class="lead"><%= school.address %> &middot; <%= school.phone %> &middot; <%= school.email %></p>
-    </div>
+<section class="page-hero">
+  <div class="page-hero__media" aria-hidden="true"><img src="/assets/hero-img3.jpg" alt=""></div>
+  <div class="page-hero__inner">
+    <div class="hero__eyebrow">Contact</div>
+    <h1>Talk to the school office</h1>
+    <p><%= school.address %> &middot; <%= school.phone %> &middot; <%= school.email %></p>
   </div>
 </section>
 

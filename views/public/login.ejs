@@ -1,11 +1,14 @@
 <div class="login-wrap">
   <aside class="login-aside">
-    <div>
-      <a href="/"><img src="/img/logo.png" alt="<%= school.short %> logo"></a>
+    <div class="login-aside__photo" aria-hidden="true">
+      <img src="/assets/hero-img2.jpg" alt="">
+    </div>
+    <div class="login-aside__content">
+      <a href="/"><img src="/assets/Sec-Sch-logo.jpg" alt="<%= school.name %> logo"></a>
       <h1><%= school.name %></h1>
       <p><%= school.address %><br>Tel: <%= school.phone %> &middot; <%= school.email %></p>
     </div>
-    <div>
+    <div class="login-aside__content">
       <h3 style="color:#fff;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase">Secure Result Portal</h3>
       <ul>
         <li>Students view official terminal result sheets online</li>
@@ -15,7 +18,7 @@
         <li>Principals review, remark and publish results each term</li>
       </ul>
     </div>
-    <div style="font-size:.75rem;color:#8fa8c4">
+    <div class="login-aside__session login-aside__content">
       <% if (currentTerm) { %>
         Current: <strong style="color:#fff"><%= currentSession ? currentSession.name : '' %> &middot; <%= currentTerm.name %></strong>
       <% } else { %>

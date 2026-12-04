@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= pageTitle ? pageTitle + ' · ' + school.short : school.name %></title>
-  <link rel="icon" href="/img/logo.png" type="image/png">
+  <link rel="icon" href="/assets/Sec-Sch-logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="/css/app.css">
   <%- typeof headExtra !== 'undefined' ? headExtra : '' %>
 </head>
 <body>
+<%- include('../partials/watermark', { wmClass: 'school-watermark school-watermark--fixed' }) %>
 <div class="app">
   <%- include('../partials/sidebar') %>
   <div class="main">

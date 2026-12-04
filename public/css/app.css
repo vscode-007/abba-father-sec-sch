@@ -404,7 +404,7 @@ table.data .actions { display: flex; gap: .35rem; flex-wrap: wrap; }
 
 .rs-header { display: grid; grid-template-columns: 26mm 1fr 26mm; gap: 4mm; align-items: center; }
 .rs-logo { width: 26mm; height: 26mm; object-fit: contain; }
-.rs-logo--right { visibility: hidden; }
+.rs-logo--right { visibility: visible; }
 .rs-heading { text-align: center; }
 .rs-school {
   font-family: var(--serif); font-size: 15.5pt; font-weight: 700; letter-spacing: .02em;
@@ -581,3 +581,187 @@ table.data .actions { display: flex; gap: .35rem; flex-wrap: wrap; }
   .kv { grid-template-columns: 1fr; }
   .kv dd { margin-bottom: .4rem; }
 }
+
+/* ==========================================================================
+   Official school crest watermark
+   ========================================================================== */
+.school-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.school-watermark--fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.school-watermark__tile {
+  display: block;
+  position: absolute;
+  inset: -30%;
+  width: 160%;
+  height: 160%;
+  transform: rotate(-24deg);
+  background-image: url("/assets/Sec-Sch-logo.jpg");
+  background-repeat: repeat;
+  background-size: 230px auto;
+  background-position: center center;
+  opacity: .045;
+  filter: grayscale(.25);
+}
+/* keep page content above the watermark layer */
+.site-header, .hero, .section, .site-footer,
+.login-wrap, .app, .flash { position: relative; }
+.site-header, .login-wrap, .app, .flash { z-index: 1; }
+.site-footer { z-index: 2; }
+
+/* ------------------------- hero imagery (real photos) ------------------- */
+.hero {
+  background: var(--navy-800);
+}
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  gap: 0;
+  overflow: hidden;
+}
+.hero__media img {
+  flex: 1 1 0;
+  width: 33.333%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(6, 26, 46, .96) 0%, rgba(8, 30, 56, .9) 42%, rgba(11, 37, 69, .72) 70%, rgba(11, 37, 69, .58) 100%),
+    linear-gradient(to top, rgba(6, 26, 46, .85), rgba(6, 26, 46, .15) 45%);
+}
+.hero::after { display: none; }          /* photo hero replaces the dot pattern */
+.hero__inner { z-index: 2; }
+
+/* photo strip used on inner public pages */
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 0;
+}
+.photo-strip figure {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.photo-strip img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+.photo-strip figcaption {
+  padding: .55rem .8rem;
+  font-size: .78rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line-soft);
+}
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: var(--navy-800);
+}
+.page-hero__media { position: absolute; inset: 0; z-index: 0; }
+.page-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .38; }
+.page-hero__media::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(6,26,46,.95), rgba(11,37,69,.75));
+}
+.page-hero__inner {
+  position: relative; z-index: 1; max-width: 1180px; margin: 0 auto;
+  padding: 2.75rem 1.25rem;
+}
+.page-hero h1 { color: #fff; margin-bottom: .4rem; }
+.page-hero p { color: #d6e2f0; margin: 0; max-width: 70ch; }
+
+/* logo badge in header / sidebar / login */
+.brand img, .sidebar__brand img, .login-aside img {
+  object-fit: contain;
+  background: #fff;
+}
+.sidebar__brand img { border-radius: 8px; }
+
+/* --------------------- watermark inside the result sheet --------------- */
+.result-sheet { overflow: hidden; }
+.sheet-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  pointer-events: none;
+}
+.sheet-watermark span {
+  display: block;
+  background-image: url("/assets/Sec-Sch-logo.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 46mm auto;
+  opacity: .07;
+  filter: grayscale(1);
+}
+.rs-frame, .rs-frame-inner { position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+  .hero__media img:last-child { display: none; }
+  .hero__media img { width: 50%; }
+  .photo-strip { grid-template-columns: 1fr 1fr; }
+  .photo-strip figure:last-child { display: none; }
+  .school-watermark__tile { background-size: 170px auto; }
+}
+@media (max-width: 640px) {
+  .hero__media img { width: 100%; }
+  .hero__media img:not(:first-child) { display: none; }
+  .photo-strip { grid-template-columns: 1fr; }
+  .photo-strip figure:not(:first-child) { display: none; }
+}
+
+/* print: the sheet carries its own watermark; hide the page-level one */
+@media print {
+  .school-watermark, .school-watermark--fixed { display: none !important; }
+  .sheet-watermark span {
+    opacity: .09;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .result-sheet { overflow: hidden; }
+}
+
+/* --------------------------- login aside photo -------------------------- */
+.login-aside { isolation: isolate; }
+.login-aside__photo { position: absolute; inset: 0; z-index: -1; }
+.login-aside__photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+  opacity: .30; display: block;
+}
+.login-aside::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(150deg, rgba(6,26,46,.94), rgba(11,37,69,.86) 55%, rgba(27,74,128,.78));
+}
+.login-aside__content { position: relative; z-index: 1; }
+.login-aside__session { font-size: .75rem; color: #b9cbe0; }

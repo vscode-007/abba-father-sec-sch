@@ -1,18 +1,17 @@
 <%- include('../partials/public-header', { activeNav }) %>
 
-<section class="hero" style="padding:0">
-  <div class="hero__inner" style="grid-template-columns:1fr;padding:3rem 1.25rem">
-    <div>
-      <div class="hero__eyebrow">Academics</div>
-      <h1>Curriculum, classes and assessment</h1>
-      <p class="lead">
+<section class="page-hero">
+  <div class="page-hero__media" aria-hidden="true"><img src="/assets/hero-img3.jpg" alt=""></div>
+  <div class="page-hero__inner">
+    <div class="hero__eyebrow">Academics</div>
+    <h1>Curriculum, classes and assessment</h1>
+    <p>
         <% if (term) { %>
           Current term: <strong><%= session ? session.name : '' %> &middot; <%= term.name %></strong> &middot; <%= resultStatusLabel(term) %>
         <% } else { %>
           No academic session is currently active.
         <% } %>
       </p>
-    </div>
   </div>
 </section>
 

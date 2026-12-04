@@ -8,7 +8,7 @@ const path = require('node:path');
 const PDFDocument = require('pdfkit');
 const { setting, GRADE_SCALE } = require('../db');
 
-const LOGO = path.join(__dirname, '..', '..', 'public', 'img', 'logo.png');
+const LOGO = path.join(__dirname, '..', '..', 'public', 'assets', 'Sec-Sch-logo.jpg');
 
 const NAVY = '#0b2545';
 const GOLD = '#a67c1f';
@@ -44,27 +44,52 @@ function drawSheet(doc, sheet) {
 
   doc.rect(0, 0, pageW, doc.page.height).fill('#ffffff');
 
+  // ---- school crest watermark behind the whole sheet ------------------
+  // Laid down before any content so it always sits behind the text.
+  const wmW = 92;
+  const wmCols = 4;
+  const wmRows = 5;
+  const wmStepX = pageW / wmCols;
+  const wmStepY = doc.page.height / wmRows;
+  try {
+    doc.save();
+    doc.opacity(0.055);
+    for (let r = 0; r < wmRows; r += 1) {
+      for (let c = 0; c < wmCols; c += 1) {
+        const wx = c * wmStepX + (wmStepX - wmW) / 2 + (r % 2 ? 8 : 0);
+        const wy = r * wmStepY + (wmStepY - wmW) / 2;
+        doc.image(LOGO, wx, wy, { width: wmW, height: wmW });
+      }
+    }
+    doc.restore();
+    doc.opacity(1);
+  } catch (_) { /* watermark is decorative */ }
+
   // ---- outer frames -------------------------------------------------
   doc.lineWidth(1.6).strokeColor(NAVY).rect(left - 12, 20, innerW + 24, doc.page.height - 40).stroke();
   doc.lineWidth(0.7).strokeColor(GOLD).rect(left - 8, 24, innerW + 16, doc.page.height - 48).stroke();
 
   // ---- A. school header ---------------------------------------------
   const headerTop = 36;
-  try { doc.image(LOGO, left + 2, headerTop, { width: 62, height: 62 }); } catch (_) { /* logo optional */ }
+  const LOGO_W = 54;
+  try { doc.image(LOGO, left + 1, headerTop, { width: LOGO_W, height: LOGO_W }); } catch (_) { /* logo optional */ }
+  try { doc.image(LOGO, right - LOGO_W - 1, headerTop, { width: LOGO_W, height: LOGO_W }); } catch (_) { /* logo optional */ }
 
-  doc.fillColor(NAVY).font('Times-Bold').fontSize(14.6)
-    .text(setting('school_name'), left + 62, headerTop + 4, { width: innerW - 124, align: 'center', lineGap: -1 });
+  const headTextX = left + LOGO_W + 8;
+  const headTextW = innerW - (LOGO_W + 8) * 2;
+  doc.fillColor(NAVY).font('Times-Bold').fontSize(13.6)
+    .text(setting('school_name'), headTextX, headerTop + 3, { width: headTextW, align: 'center', lineGap: -1 });
 
   let y = doc.y + 3;
   doc.font('Times-Roman').fontSize(8.8).fillColor('#222')
-    .text(setting('school_address'), left + 60, y, { width: innerW - 120, align: 'center' });
+    .text(setting('school_address'), headTextX, y, { width: headTextW, align: 'center' });
   y = doc.y + 1;
   doc.fontSize(8.6).fillColor('#222')
     .text(`Tel: ${setting('school_phone')}   •   Email: ${setting('school_email')}`,
-      left + 60, y, { width: innerW - 120, align: 'center' });
+      headTextX, y, { width: headTextW, align: 'center' });
   y = doc.y + 2;
   doc.font('Helvetica-Bold').fontSize(7.4).fillColor(GOLD)
-    .text(String(setting('school_motto')).toUpperCase(), left + 60, y, { width: innerW - 120, align: 'center', characterSpacing: 1.2 });
+    .text(String(setting('school_motto')).toUpperCase(), headTextX, y, { width: headTextW, align: 'center', characterSpacing: 1.2 });
   y = doc.y + 8;
 
   doc.lineWidth(0.9).strokeColor(NAVY).moveTo(left, y).lineTo(right, y).stroke();

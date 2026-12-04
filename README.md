@@ -61,6 +61,32 @@ Students: `ifeanyi.nwosu@student.afasss.ng` and `chiamaka.obi@student.afasss.ng`
 after sign-in. A public sample of the official result sheet is available at
 `/result/sample` (HTML) and `/result/sample.pdf`.
 
+Seeded result PINs (2025/2026, the published session):
+
+| Student | First Term | Second Term | Third Term |
+| --- | --- | --- | --- |
+| Adaeze Okonkwo | `4801-9377` | `4802-9378` | `4803-9379` |
+| Ifeanyi Nwosu | `4832-9394` | `4833-9395` | `4834-9396` |
+| Chiamaka Obi | `4863-9411` | `4864-9412` | `4865-9413` |
+
+`2026-0001` is issued to Adaeze for 2026/2027 First Term (still unpublished).
+
+## Brand assets
+
+All official imagery lives in **`public/assets/`** and is used exactly as supplied —
+nothing is redrawn or re-created:
+
+| File | Used as |
+| --- | --- |
+| `public/assets/Sec-Sch-logo.jpg` | School logo — public header, footer, portal sidebar, login page, favicon, **both corners of the official result sheet** and the **watermark** repeated across every page and across the result sheet (HTML print + PDF) |
+| `public/assets/hero-img1.jpg` | Home hero (left panel) + assembly photo strip + admissions page hero |
+| `public/assets/hero-img2.jpg` | Home hero (centre panel) + students-on-parade strip + about/news page hero + login page backdrop |
+| `public/assets/hero-img3.jpg` | Home hero (right panel) + classroom strip + academics/contact page hero |
+
+Paths used in code: `/assets/Sec-Sch-logo.jpg`, `/assets/hero-img1.jpg`,
+`/assets/hero-img2.jpg`, `/assets/hero-img3.jpg` (served from `public/`), and
+`public/assets/Sec-Sch-logo.jpg` for the PDF renderer.
+
 ---
 
 ## Feature map
@@ -111,7 +137,7 @@ after sign-in. A public sample of the official result sheet is available at
 A single reusable template — `views/partials/result-sheet.ejs` — renders the official
 **A4 portrait** report for every student, class, term and session:
 
-1. **School header** — logo (top-left), school name, address
+1. **School header** — official crest (top-left, repeated top-right), school name, address
    (*Mpama Egbu, Owerri, Imo State.*), phone (+2348036707649), email (afasss@gmail.com).
 2. **Student information** — name, registration number, class, term, session
    (read automatically from the student record and the selected result).
@@ -121,6 +147,9 @@ A single reusable template — `views/partials/result-sheet.ejs` — renders the
    class average, Principal's general remark, date of publication, grading legend
    (A1 Excellent → F9 Fail) and signature areas (student, form master,
    Principal's signature, school stamp).
+
+The sheet carries the school crest as a watermark behind the content, and every page of
+the site (public pages, portal pages, login) is watermarked with the same crest.
 
 Printing uses `@page { size: A4 portrait }` and hides the sidebar, navigation, buttons and
 toolbars; the PDF export (`src/routes/pdf.js`) draws the same sheet with PDFKit so the

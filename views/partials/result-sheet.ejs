@@ -9,19 +9,23 @@ const publishedOn = sheet.publishedAt ? fmtDate(sheet.publishedAt) : '—';
 const docRef = `AFS/${sheet.term.session_name.replace('/', '')}/${String(sheet.student.id).padStart(4, '0')}/${sheet.term.sequence}${sheet.term.name[0]}`;
 %>
 <article class="result-sheet" id="official-result-sheet" aria-label="Official student result sheet">
+  <%# School crest watermark across the whole sheet (screen, print and PDF) %>
+  <div class="sheet-watermark" aria-hidden="true">
+    <% for (let i = 0; i < 9; i += 1) { %><span></span><% } %>
+  </div>
   <div class="rs-frame">
     <div class="rs-frame-inner">
 
       <!-- ==================== A. SCHOOL HEADER ==================== -->
       <header class="rs-header">
-        <img class="rs-logo" src="/img/logo.png" alt="<%= school.short %> official logo">
+        <img class="rs-logo" src="/assets/Sec-Sch-logo.jpg" alt="<%= school.name %> logo">
         <div class="rs-heading">
           <h1 class="rs-school"><%= school.name %></h1>
           <p class="rs-address"><%= school.address %></p>
           <p class="rs-contact">Tel: <%= school.phone %> &nbsp;&middot;&nbsp; Email: <%= school.email %></p>
           <div class="rs-motto"><%= school.motto %></div>
         </div>
-        <img class="rs-logo rs-logo--right" src="/img/logo.png" alt="">
+        <img class="rs-logo rs-logo--right" src="/assets/Sec-Sch-logo.jpg" alt="<%= school.name %> crest">
       </header>
       <hr class="rs-rule">
       <div class="rs-title">
